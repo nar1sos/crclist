@@ -1,3 +1,64 @@
+
+Библиотека
+Запланировано
+Настройка
+
+Ещё
+Новый блокнот
+Перенос флага в профиле
+Удаление логотипа из файла
+CS2 HLTV Сайт
+Кастомный рейтинг шахматных ботов
+Клон HLTV на GitHub
+HLTV.org 1-to-1 Complete Clone (GitHub + Vercel Ready with Admin Mode & Trophy Cabinets)
+ИИ-очки для шахмат
+Создание папки в Telegram
+Клон HLTV: GitHub и Vercel
+Швейцарка на 32 игрока
+Шахматный тренажер с ИИ
+Шахматное расширение Chess.com
+Добавь отдельную страницу для игры в сами шахматы, те будет панелька где во время игры можно будет м
+Шахматный портал CS2
+Создание кастомного Faceit
+Создание GD Case-Simulator
+Симулятор GD кейсов
+Обновленный симулятор кейсов Geometry Dash с условной регистрацией, лидербордом и PvP-трейдами ОБЗОР ИЗ
+GD Case Battle Simulator (P2P Trade & Live Reg Edition) ### Что было изменено: 1. **Удалена система трейдов
+Geometry Dash Case Simulator & P2P Trading (v2 Reset) DESCRIPTION: Это полноценный симулятор кейсов и паков Geometry Dash с у
+Исправление бага трейдов
+Анализ и доработка сайта
+Обзор сайтов Case-Battle
+Создание RNG сайта
+Изменение текста изображения
+Изменение надписи на изображении
+Редактирование изображения логотипа
+Стриминг на GitHub и Vercel
+Создание карточки уровня
+Создание постера Calamity
+Исправление текста на картинке
+Разработка системы ачивок демонлиста
+Клонирование репозитория GitHub
+Смена шрифта логотипа Kuzureta
+Чат с Gemini
+Сделай на этом сайте (прикрепил файл кода) чтобы в профиле игрока шел флаг перед ником а не снизу в ебенях результат кинь файлом
+
+Your HTML file is ready
+
+Значок HTML-файла
+index-v2
+ HTML 
+В профиле игрока (#player-modal) флаг перенесён из-под аватарки в одну строку с ником — теперь он отображается прямо перед именем. Аватарка осталась слева, а в openPlayerModal() рендер аватарки и флага разделён по разным контейнерам (#pm-avatar и #pm-flag).   
+index (14).html
+
+
+
+
+
+
+
+Gemini — это ИИ. Он может ошибаться.
+
+Выполняю анализ
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -861,10 +922,13 @@
     <div class="modal-body">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px;">
         <div style="display:flex; align-items:center; gap:12px; min-width:0;">
-          <div id="pm-flag"></div>
+          <div id="pm-avatar"></div>
           <div style="min-width:0;">
             <div id="pm-rank" style="font-size:12.5px; color:var(--accent); font-weight:700;"></div>
-            <h2 id="pm-name" style="font-size:28px; letter-spacing:-0.035em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></h2>
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <div id="pm-flag"></div>
+              <h2 id="pm-name" style="font-size:28px; letter-spacing:-0.035em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></h2>
+            </div>
           </div>
         </div>
         <button class="modal-close" style="position:static;" id="pm-close" aria-label="Закрыть">
@@ -1540,12 +1604,15 @@
     $('pm-flag-input').value = p.flag || '';
     $('pm-avatar-input').value = p.avatar || '';
 
+    const avBox = $('pm-avatar');
+    avBox.innerHTML = '';
+    const av = makeAvatar(p.avatar, true);
+    if (av) avBox.appendChild(av);
+
     const fBox = $('pm-flag');
     fBox.innerHTML = '';
-    const av = makeAvatar(p.avatar, true);
-    if (av) fBox.appendChild(av);
     const f = makeFlag(p.flag);
-    if (f) { f.style.width = '32px'; f.style.height = '22px'; fBox.appendChild(f); }
+    if (f) { f.style.width = '28px'; f.style.height = '19px'; fBox.appendChild(f); }
 
     const lBox = $('pm-levels');
     lBox.innerHTML = '';
